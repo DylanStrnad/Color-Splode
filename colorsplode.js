@@ -38,7 +38,17 @@ let spawnLogic = {
   activeActors: 0
 };
 
-//zone vars
+//zone class
+class Zone{
+  constructor(x, y, w, h, color){
+    this.x = x;
+    this.y = y;
+    this.w = w;
+    this.h = h;
+    this.color = color;
+  }
+  
+}
 let zoneX = 60, zoneY = 620, zoneWidth = 150, zoneHeight = 150, gap = 20;
 
 // color zones
@@ -190,23 +200,21 @@ function setup() {
 function makeColorZones()
 {
   colorZones = [
-    { x: zoneX + 0*(zoneWidth+gap), y: 100, w: zoneWidth, h: zoneHeight, color: "red"    },
-    { x: zoneX + 0*(zoneWidth+gap), y: zoneY, w: zoneWidth, h: zoneHeight, color: "blue"   },
-    { x: zoneX + 3*(zoneWidth+gap), y: zoneY, w: zoneWidth, h: zoneHeight, color: "purple" },
-    { x: zoneX + 3*(zoneWidth+gap), y: 100, w: zoneWidth, h: zoneHeight, color: "green"  },
+    new Zone(zoneX, zoneY, zoneWidth, zoneHeight, "red"),
+    new Zone(zoneX, zoneY, zoneWidth, zoneHeight, "blue"),
+    new Zone(zoneX, zoneY, zoneWidth, zoneHeight, "green"),
+    new Zone(zoneX, zoneY, zoneWidth, zoneHeight, "purple"),
   ];
 }
 
 // Sets random X and Y for color zones for testing (Could expand on this if we want to implement this as a feature later on)
 function randomizeZonePlacements()
 {
-  colorZones = colors.map(color => ({ 
-  x: random(0, width - zoneWidth), 
-  y: random(0, height - zoneHeight), 
-  w: zoneWidth,
-  h: zoneHeight,
-  color: color
-  }));
+  for (i in colorZones)
+  {
+    i.x = random(0, width - zoneWidth);
+    i.y = random(height/2, height - zoneHeight);
+  }
 }
 
 function draw() {
